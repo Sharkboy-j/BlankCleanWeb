@@ -10,7 +10,7 @@
   <a href="https://github.com/tbhworld/BlankClean">Desktop project</a>
 </p>
 <p align="center">
-  <img src="https://img.shields.io/badge/BlankClean-1.5.1-2272d5?labelColor=303b4b" alt="BlankClean 1.5.1">
+  <img src="https://img.shields.io/badge/BlankClean-1.5.2-2272d5?labelColor=303b4b" alt="BlankClean 1.5.2">
   <img src="https://img.shields.io/badge/Linux-Docker_Compose-2272d5?labelColor=303b4b" alt="Docker Compose on Linux">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-32865d?labelColor=303b4b" alt="MIT license"></a>
 </p>
@@ -65,7 +65,7 @@ This is a single-household service. Anyone with the password can control all sav
 
 **Dreame L50s** supports holding a direction for up to 15 seconds and viewing the robot on the 3D map. Keep it in sight as controls can lag. An L50s Pro Ultra owner reported an unexpected docking route. Until the cause is known, use Dreamehome or the robot’s dock button and supervise its return. [Details](https://github.com/tbhworld/BlankClean/blob/v1.5.1/docs/dreamehome.md).
 
-**DEERMA X90 Ultra** (`deerma.vacuum.a2505`) supports Xiaomi Home maps, room and zone cleaning, dock controls and obstacle labels with confidence scores when provided. On saved maps, edit carpets, thresholds, virtual walls and restricted areas. During cleaning, the client requests a map every five seconds. The server covers delayed timers in a hidden tab. Cloud latency can delay updates. A saved browser plan is for viewing only. Live camera video is unavailable.
+The experimental **DEERMA X90 Ultra** profile (`deerma.vacuum.a2505`) includes a 3D view of the robot and dock. It supports Xiaomi Home maps, room and zone cleaning, dock controls and obstacle labels with confidence scores when provided. On saved maps, edit carpets, thresholds, virtual walls and restricted areas. During cleaning, the client requests a map about every five seconds. The server covers delayed timers in a hidden tab. Cloud latency can delay updates. A saved browser plan is for viewing only. Live camera video is unavailable.
 
 Keep a tab open for browser notifications, voice commands and the optional AWAY automation. Browser support varies. Treat the AWAY authorization header like a password.
 

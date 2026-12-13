@@ -12,7 +12,7 @@ use std::{
     collections::HashMap,
     fs, io,
     path::PathBuf,
-    sync::{Arc, Mutex},
+    sync::{Arc, LazyLock, Mutex},
     time::{Duration, Instant},
 };
 use subtle::ConstantTimeEq;
@@ -246,6 +246,24 @@ async fn away(Shared(server): Shared<Server>, headers: HeaderMap) -> StatusCode 
     StatusCode::FORBIDDEN
 }
 
+// Сервер читает интервал из того же каталога, что и интерфейс, независимо от настроек вкладки.
+fn map_interval(model: &str) -> Option<Duration> {
+    #[derive(Deserialize)]
+    struct Timing {
+        #[serde(rename = "mapIntervalMs")]
+        interval: Option<u64>,
+    }
+    static INTERVALS: LazyLock<HashMap<String, Timing>> = LazyLock::new(|| {
+        serde_json::from_str(include_str!("../../desktop/src/models.json"))
+            .expect("compiled vacuum registry")
+    });
+    INTERVALS
+        .get(model)?
+        .interval
+        .filter(|ms| *ms > 0)
+        .map(Duration::from_millis)
+}
+
 // The server fetches the map when the browser throttles a hidden tab.
 // The same lock prevents a manual refresh from starting a second CloudBridge process.
 async fn background_maps(
@@ -261,7 +279,7 @@ async fn background_maps(
         let guard = crate::lock(&current.robot)?;
         let robot = guard.as_ref().ok_or(crate::EXPIRED)?;
         crate::require_unit(robot, &target)?;
-        Ok(robot.profile()?.map_interval_ms.map(Duration::from_millis))
+        Ok(map_interval(&robot.model))
     })
     .await;
     let Ok(Some(interval)) = interval else {
