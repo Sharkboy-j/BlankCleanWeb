@@ -1,11 +1,9 @@
 name: blankclean
 services:
   server:
-    image: blankclean-web:local
-    build:
-      context: .
-      additional_contexts:
-        blankclean: "${BC_DESKTOP:-https://github.com/Sharkboy-j/BlankClean.git#96cc5c9e963527f054ab153acd214604258c9d6d}"
+    image: "${BC_IMAGE:-ghcr.io/sharkboy-j/blankcleanweb:latest}"
+    environment:
+      BC_MIN_PASSWORD_LENGTH: "${BC_MIN_PASSWORD_LENGTH:-15}"
     network_mode: host
     user: "${BC_UID:-1000}:${BC_GID:-1000}"
     init: true

@@ -34,12 +34,14 @@ Run one server on the same network as your robot. Open it on a phone, tablet or 
 
 Use a **Linux host** with Docker Engine, Docker Compose v2.17 or newer, Git and OpenSSL 3. Compose uses host networking for LAN discovery. Run setup as the user who will manage the service.
 
+[docker-compose.yml](docker-compose.yml) uses `ghcr.io/sharkboy-j/blankcleanweb:latest`. For a private package, first run `docker login ghcr.io` with an account that can read the package. To pin a version, set `BC_IMAGE` in `.env` to the full image name with a tag or digest. `BC_MIN_PASSWORD_LENGTH` sets the minimum length for new passwords and defaults to 15. Existing passwords remain valid.
+
 ```sh
 git clone https://github.com/Sharkboy-j/BlankCleanWeb.git
 cd BlankCleanWeb
 sh setup.sh
-docker compose build server
-docker compose up -d --no-build
+docker compose pull server
+docker compose up -d
 docker compose ps
 ```
 
@@ -61,7 +63,7 @@ This is a single-household service. Anyone with the password can control all sav
 | Dreamehome, MOVAhome, TROUVER | Sign in with the service that owns the device. |
 | Roborock, ECOVACS HOME, Eufy Clean, Smart Life / Tuya | Available controls depend on the linked model, region and account service. |
 
-**DEERMA X90 Ultra** (`deerma.vacuum.a2505`) supports Xiaomi Home maps, room and zone cleaning, dock controls and obstacle labels with confidence scores when provided. During cleaning, the client requests a map every five seconds. The server covers delayed timers in a hidden tab. Cloud latency can delay updates. A saved browser plan is for viewing only. Live camera video is unavailable.
+**DEERMA X90 Ultra** (`deerma.vacuum.a2505`) supports Xiaomi Home maps, room and zone cleaning, dock controls and obstacle labels with confidence scores when provided. On saved maps, edit carpets, thresholds, virtual walls and restricted areas. During cleaning, the client requests a map every five seconds. The server covers delayed timers in a hidden tab. Cloud latency can delay updates. A saved browser plan is for viewing only. Live camera video is unavailable.
 
 Keep a tab open for browser notifications, voice commands and the optional AWAY automation. Browser support varies. Treat the AWAY authorization header like a password.
 
@@ -69,11 +71,11 @@ Keep a tab open for browser notifications, voice commands and the optional AWAY 
 
 Back up `private/`, `storage/`, `tls/` and `.env` together in a protected location. The robot vault needs both `private/vault` and `storage/robots/`. The login hash lives in `storage/password.phc`. Map copies and route history stay in the browser that saved them.
 
-After updating the source files, rebuild the server and review its startup log.
+Pull the latest image, update the container and review its startup log. If you pinned a digest in `BC_IMAGE`, update it first.
 
 ```sh
-docker compose build server
-docker compose up -d --no-build
+docker compose pull server
+docker compose up -d
 docker compose logs --tail 30 server
 ```
 
@@ -81,7 +83,11 @@ Sign in again after a restart. To change the bind address or renew the certifica
 
 ## Development
 
-Compose fetches [the pinned desktop revision](https://github.com/Sharkboy-j/BlankClean/tree/96cc5c9e963527f054ab153acd214604258c9d6d) as a separate build context. No sibling checkout is required. To develop both projects together, use `BC_DESKTOP=../desktop docker compose build server` with a trusted checkout. Native Rust builds use the sibling checkout directly.
+For a source build, place a compatible [BlankClean](https://github.com/Sharkboy-j/BlankClean) checkout at `../desktop` or set `BC_DESKTOP` to another path. The second Compose file adds the build context and uses the local image tag `blankclean-web:local`. Native Rust builds require the sibling `../desktop` checkout.
+
+```sh
+docker compose -f docker-compose.yml -f compose.build.yaml up -d --build
+```
 
 - `build.rs` adapts shared Rust commands for Axum. `src/` handles sessions, storage and browser requests.
 - `prepare_ui.py` adapts a copy of the desktop UI. `public/` holds browser and touch integrations.

@@ -47,6 +47,7 @@ struct Clients {
 }
 struct Service {
     password: Mutex<Password>,
+    min_password_length: usize,
     clients: Mutex<Clients>,
     gate: Arc<Mutex<privacy::Gate>>,
     // Only one tab can hold the remote control at a time.
@@ -107,7 +108,7 @@ async fn change_password(
     headers: HeaderMap,
     Json(body): Json<ChangePassword>,
 ) -> Response {
-    if body.password.chars().count() < 15
+    if body.password.chars().count() < server.min_password_length
         || body.password.encode_utf16().count() > 128
         || body.password.contains(['\r', '\n'])
     {
@@ -218,7 +219,9 @@ async fn index(Shared(server): Shared<Server>, headers: HeaderMap) -> Response {
         );
     }
     let robots = keychain::directory();
-    let payload = hex::encode(json!({"id":id, "robots":robots}).to_string());
+    let payload = hex::encode(json!({
+        "id": id, "robots": robots, "minPasswordLength": server.min_password_length
+    }).to_string());
     Html(server.page.replace("BLANKCLEAN_DATA", &payload)).into_response()
 }
 
@@ -579,6 +582,12 @@ async fn shutdown(server: Server) {
 }
 
 pub async fn serve() -> io::Result<()> {
+    let min_password_length = std::env::var("BC_MIN_PASSWORD_LENGTH")
+        .unwrap_or_else(|_| "15".into())
+        .parse::<usize>()
+        .ok()
+        .filter(|n| (1..=128).contains(n))
+        .ok_or_else(|| io::Error::other("BC_MIN_PASSWORD_LENGTH must be between 1 and 128"))?;
     let password = Mutex::new(Password::load()?);
     keychain::init(PathBuf::from("storage/robots"), &fs::read("private/vault")?)?;
     let mut gate = privacy::Gate::default();
@@ -605,6 +614,7 @@ pub async fn serve() -> io::Result<()> {
         );
     let server = Arc::new(Service {
         password,
+        min_password_length,
         page,
         login: fs::read_to_string("public/login.html")?,
         clients: Mutex::default(),

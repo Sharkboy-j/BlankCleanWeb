@@ -15,13 +15,14 @@ COPY prepare_ui.py web/
 RUN python3 web/prepare_ui.py desktop/ui ui
 
 FROM rust:slim-trixie AS compiler
+ARG TARGETARCH
 WORKDIR /src
 COPY Cargo.toml Cargo.lock build.rs web/
 COPY --from=blankclean /src/ desktop/src/
 COPY src/ web/src/
 RUN --mount=type=cache,target=/usr/local/cargo/registry \
     --mount=type=bind,source=cache,target=/cache \
-    --mount=type=cache,id=blankclean-offline,target=/src/web/target \
+    --mount=type=cache,id=blankclean-offline-${TARGETARCH},target=/src/web/target \
     if [ -d /cache/vendor ]; then \
       mkdir -p .cargo && printf '%s\n' '[source.crates-io]' 'replace-with = "local"' '[source.local]' 'directory = "/cache/vendor"' > .cargo/config.toml && export CARGO_NET_OFFLINE=true; \
     fi && \
@@ -29,6 +30,10 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry \
     cp web/target/release/blankclean-web /src/blankclean-web
 
 FROM bridge
+LABEL org.opencontainers.image.source="https://github.com/Sharkboy-j/BlankCleanWeb" \
+      org.opencontainers.image.title="BlankClean Web" \
+      org.opencontainers.image.description="Self-hosted web controller for robot vacuums" \
+      org.opencontainers.image.licenses="MIT"
 COPY --from=blankclean --chown=1000:1000 /bridge/ bridge/
 COPY --chmod=755 CloudBridge ./
 COPY LICENSE licenses/BlankCleanWeb.txt

@@ -1,7 +1,7 @@
 ;(() => {
   const script = document.currentScript
   const payload = Uint8Array.from(script.dataset.boot.match(/../g), (pair) => parseInt(pair, 16))
-  const { id, robots } = JSON.parse(new TextDecoder().decode(payload))
+  const { id, robots, minPasswordLength = 15 } = JSON.parse(new TextDecoder().decode(payload))
   script.removeAttribute('data-boot')
   const headers = { 'Content-Type': 'application/json', 'X-BlankClean': '1', 'X-BlankClean-Tab': id }
   let leaving = false
@@ -80,7 +80,7 @@
     }
     return res.status
   }
-  window.blankWeb = { invoke, savedRobots, logout, changePassword }
+  window.blankWeb = { invoke, savedRobots, logout, changePassword, minPasswordLength }
   window.addEventListener('pagehide', (event) => {
     if (event.persisted) return
     leaving = true

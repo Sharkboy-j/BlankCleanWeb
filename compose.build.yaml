@@ -1,0 +1,7 @@
+services:
+  server:
+    image: blankclean-web:local
+    build:
+      context: .
+      additional_contexts:
+        blankclean: "${BC_DESKTOP:-../desktop}"

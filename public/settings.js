@@ -57,9 +57,10 @@
   const dialog = document.createElement('dialog')
   dialog.id = 'webPassword'
   dialog.setAttribute('aria-labelledby', 'webPasswordTitle')
+  const minimum = blankWeb.minPasswordLength
   const rules = language(
-    'От 15 до 128 символов. Пробелы учитываются.',
-    'Use 15 to 128 characters. Spaces count.',
+    `От ${minimum} до 128 символов. Пробелы учитываются.`,
+    `Use ${minimum} to 128 characters. Spaces count.`,
   )
   dialog.innerHTML = `
     <form method="post">
@@ -105,7 +106,7 @@
   form.onsubmit = async (event) => {
     event.preventDefault()
     if (save.disabled) return
-    if (Array.from(password.value).length < 15) {
+    if (Array.from(password.value).length < minimum) {
       notice.textContent = rules
       return password.focus()
     }
