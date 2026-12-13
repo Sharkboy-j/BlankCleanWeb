@@ -633,6 +633,30 @@ button {
   #robotService, #settingsList:has(h3), #devices, #botList, #nearbyList {
     max-height: none;
   }
+  #robotService:has(.serviceNav) {
+    height: clamp(240px, 100dvh - 216px - env(safe-area-inset-bottom), 510px);
+    margin-top: 10px;
+  }
+  #robotService .serviceBack {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    width: 100%;
+    background: var(--panel);
+    backdrop-filter: blur(18px);
+    border-radius: 0;
+    min-height: 42px;
+  }
+  #robotService .servicePage .seg button {
+    min-height: 38px;
+    font-size: 12px;
+  }
+  #robotService .serviceLink {
+    gap: 6px;
+  }
+  #robotService .serviceLink progress {
+    width: 23%;
+  }
   .serviceRow {
     flex-wrap: wrap;
   }
