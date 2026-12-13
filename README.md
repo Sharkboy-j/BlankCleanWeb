@@ -1,0 +1,92 @@
+<p align="center">
+  <img src="public/icon.png" width="82" alt="">
+</p>
+<h1 align="center">BlankClean Web</h1>
+<p align="center">Control your robot vacuum from a browser on your home network.</p>
+<p align="center">
+  <a href="README.ru.md">Русский</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#connecting-a-robot">Supported connections</a> ·
+  <a href="https://github.com/tbhworld/BlankClean">Desktop project</a>
+</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/BlankClean-1.5.0-2272d5?labelColor=303b4b" alt="BlankClean 1.5.0">
+  <img src="https://img.shields.io/badge/Linux-Docker_Compose-2272d5?labelColor=303b4b" alt="Docker Compose on Linux">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-32865d?labelColor=303b4b" alt="MIT license"></a>
+</p>
+
+<p align="center">
+  <img src="docs/still-en.png" width="100%" alt="Demo map with a kitchen, bedroom and living room, a cleaning route and controls for suction and water flow">
+  <br><sub>Demo data from the shared BlankClean interface.</sub>
+</p>
+
+Run one server on the same network as your robot. Open it on a phone, tablet or computer to select rooms, follow a cleaning run or check the dock. The desktop app does not need to be running.
+
+| Feature | What you can do |
+| --- | --- |
+| Maps | Switch between 2D and 3D, select rooms, draw a zone and review recorded routes. |
+| Cleaning | Choose suction, water level and passes. Manage schedules and quiet hours on supported robots. |
+| Dock | Empty the dustbin, wash and dry mop pads, and check supplies. |
+| Browser | Use touch gestures, install a home screen shortcut and enable notifications where supported. |
+| Privacy | Disable cloud access for the server and keep a reference plan in the current browser. |
+
+## Quick start
+
+Use a **Linux host** with Docker Engine, Docker Compose v2.17 or newer, Git and OpenSSL 3. Compose uses host networking for LAN discovery. Run setup as the user who will manage the service.
+
+```sh
+git clone https://github.com/Sharkboy-j/BlankCleanWeb.git
+cd BlankCleanWeb
+sh setup.sh
+docker compose build server
+docker compose up -d --no-build
+docker compose ps
+```
+
+By default, open **[https://127.0.0.1:8443](https://127.0.0.1:8443)** on the server. For a phone or another computer, pass the server's private IPv4 address on the first run, for example `sh setup.sh 192.168.1.50`. Open the URL printed by setup. Allow TCP 8443 only from trusted clients.
+
+1. Compare the self-signed certificate's SHA-256 fingerprint with the one printed by setup before entering credentials.
+2. Run `cat private/access` in a private terminal on the server. Use the generated key to sign in.
+3. Choose **Settings → General → Change password**. Use a unique passphrase of at least 15 characters. Changing it ends all sessions and retires the initial key.
+4. Explore **Demo** or select **Add a robot**.
+
+This is a single-household service. Anyone with the password can control all saved robots. Keep the service on a trusted network. Use a VPN for remote access. The controller listens on loopback port 18765 behind the bundled HTTPS proxy.
+
+## Connecting a robot
+
+| Connection | Notes |
+| --- | --- |
+| Xiaomi Home | Select the account region, scan the QR code and confirm the robot's LAN address. Local miIO commands and cloud maps use separate paths. |
+| IP and token | Local control on compatible miIO models. Xiaomi Home maps require a cloud session. |
+| Dreamehome, MOVAhome, TROUVER | Sign in with the service that owns the device. |
+| Roborock, ECOVACS HOME, Eufy Clean, Smart Life / Tuya | Available controls depend on the linked model, region and account service. |
+
+**DEERMA X90 Ultra** (`deerma.vacuum.a2505`) supports Xiaomi Home maps, room and zone cleaning, dock controls and obstacle labels with confidence scores when provided. During cleaning, the client requests a map every five seconds. The server covers delayed timers in a hidden tab. Cloud latency can delay updates. A saved browser plan is for viewing only. Live camera video is unavailable.
+
+Keep a tab open for browser notifications, voice commands and the optional AWAY automation. Browser support varies. Treat the AWAY authorization header like a password.
+
+## Updates and backups
+
+Back up `private/`, `storage/`, `tls/` and `.env` together in a protected location. The robot vault needs both `private/vault` and `storage/robots/`. The login hash lives in `storage/password.phc`. Map copies and route history stay in the browser that saved them.
+
+After updating the source files, rebuild the server and review its startup log.
+
+```sh
+docker compose build server
+docker compose up -d --no-build
+docker compose logs --tail 30 server
+```
+
+Sign in again after a restart. To change the bind address or renew the certificate, stop Compose, move `tls/` to a private backup, run `sh setup.sh <server-ip>` and start Compose again. Verify the new fingerprint.
+
+## Development
+
+Compose fetches [the pinned desktop revision](https://github.com/Sharkboy-j/BlankClean/tree/96cc5c9e963527f054ab153acd214604258c9d6d) as a separate build context. No sibling checkout is required. To develop both projects together, use `BC_DESKTOP=../desktop docker compose build server` with a trusted checkout. Native Rust builds use the sibling checkout directly.
+
+- `build.rs` adapts shared Rust commands for Axum. `src/` handles sessions, storage and browser requests.
+- `prepare_ui.py` adapts a copy of the desktop UI. `public/` holds browser and touch integrations.
+- The image includes CloudBridge and its third-party notices. For offline dependency builds, put vendored crates in `cache/vendor/` and compatible Python wheels in `cache/wheels/`. Leave these directories absent for network builds.
+
+## Credits
+
+An independent web adaptation of [BlankClean by tbhworld](https://github.com/tbhworld/BlankClean). The icon and demo image come from that project. Web source is distributed under the [MIT license](LICENSE). Third-party components retain their own licenses. See the [desktop notices](https://github.com/Sharkboy-j/BlankClean/tree/96cc5c9e963527f054ab153acd214604258c9d6d/licenses), including the CloudBridge distribution terms.

@@ -1,0 +1,738 @@
+:root {
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+  -webkit-text-size-adjust: 100%;
+}
+:root header,
+:root[data-platform] header {
+  padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
+}
+main {
+  height: calc(100dvh - var(--bar));
+}
+#webMode {
+  display: none;
+}
+dialog[open] {
+  max-width: calc(100vw - 22px);
+  max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 22px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+button {
+  touch-action: manipulation;
+}
+@media (pointer: coarse) {
+  input:not([type='checkbox'], [type='range']), select, textarea {
+    font-size: 16px;
+  }
+}
+@media (max-width: 1100px) {
+  #connect {
+    padding: 0;
+    width: 36px;
+  }
+  #connect span {
+    display: none;
+  }
+  #connect .ico {
+    display: block;
+  }
+  #nav button .ico {
+    display: block;
+  }
+  #nav button:not(.selected) {
+    font-size: 0;
+    gap: 0;
+    min-width: 40px;
+  }
+}
+@media (max-width: 880px) {
+  :root {
+    --bar: calc(59px + var(--safe-top));
+    --gutter: clamp(10px, 3vw, 20px);
+    --dock: calc(64px + var(--safe-bottom));
+  }
+  header {
+    padding-top: var(--safe-top);
+    gap: 8px;
+  }
+  .brand, .account {
+    gap: 6px;
+  }
+  .brand {
+    min-width: 0;
+  }
+  .brand img, .brand .ico {
+    display: block;
+    flex: none;
+  }
+  #brandName {
+    max-width: 28vw;
+  }
+  #mac, #theme, #connect {
+    width: 36px;
+    height: 36px;
+  }
+  #badge {
+    font-size: 11px;
+    flex: none;
+  }
+  #nav {
+    position: fixed;
+    bottom: calc(8px + var(--safe-bottom));
+    width: min(510px, calc(100% - var(--gutter) * 2));
+    z-index: 8;
+    background: var(--panel);
+  }
+  #nav button {
+    flex: 1;
+    min-width: 0;
+    min-height: 39px;
+    padding-inline: 5px;
+  }
+  #nav button.selected {
+    flex: 1.6;
+    min-width: fit-content;
+    padding-inline: 9px;
+  }
+  #nav .ico {
+    width: 19px;
+    height: 19px;
+    flex: none;
+  }
+  main, main.analysisPage, main.diagnostic {
+    height: calc(100dvh - var(--bar) - var(--dock));
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    overflow: auto;
+    padding-bottom: 0;
+    padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
+  }
+  main.analysisPage, main.diagnostic {
+    grid-template-rows: minmax(0, 1fr);
+  }
+  main:not(.analysisPage, .diagnostic) {
+    grid-template-rows: minmax(340px, 1fr) auto;
+  }
+  body[data-screen='map'] main {
+    grid-template-rows: minmax(365px, 1fr) auto;
+  }
+  body[data-screen='map'] main:has(aside[inert]), body[data-screen='remote'] main {
+    grid-template-rows: minmax(360px, 1fr);
+  }
+  main > aside, main > aside:has(#station:not([hidden])) {
+    padding: 10px 12px;
+    gap: 8px;
+    border-radius: 22px;
+    overflow: visible;
+  }
+  aside .config, aside[inert], body[data-screen='remote'] aside {
+    display: none;
+  }
+  .vac h2 {
+    display: none;
+  }
+  .vac > div:first-child {
+    min-width: 0;
+  }
+  .status {
+    margin: 0;
+    font-size: 12px;
+    flex-wrap: wrap;
+  }
+  #target {
+    min-height: 34px;
+    margin: 0;
+    text-align: left;
+  }
+  #target span {
+    overflow-wrap: anywhere;
+  }
+  #webMode {
+    display: inline-flex;
+    color: var(--accent);
+    background: var(--select);
+    padding: 0 12px;
+    min-height: 38px;
+    border-radius: 20px;
+    font-size: 13px;
+  }
+  .vacButtons {
+    gap: 6px;
+    margin-left: 5px;
+  }
+  #webCleanOptions .modalTitle {
+    margin-bottom: 15px;
+  }
+  #webCleanOptions .config button {
+    width: auto;
+    margin: 0;
+  }
+  #webCleanOptions #mode button {
+    min-height: 68px;
+    white-space: normal;
+  }
+  #webCleanOptions #times {
+    margin: 0;
+  }
+  #station {
+    min-height: 36px;
+    border-radius: 13px;
+  }
+  #actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 6px;
+  }
+  #actions .pair {
+    gap: 4px;
+  }
+  #actions button {
+    gap: 5px;
+    min-width: 0;
+    padding: 4px 6px;
+    min-height: 44px;
+    border-radius: 14px;
+    font-size: 13px;
+  }
+  #actions .pair button {
+    background: var(--block);
+  }
+  #overview {
+    padding: 10px 0 8px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .intro h1 {
+    font-size: clamp(22px, 5.9vw, 34px);
+    text-wrap: balance;
+  }
+  .hero-status {
+    font-size: 14px;
+    margin-top: 6px;
+  }
+  .shortcuts {
+    max-width: 100%;
+  }
+  .shortcuts button {
+    padding: 4px 9px;
+    font-size: 12px;
+  }
+  #stats {
+    width: min(100%, 520px);
+    margin-top: 16px;
+  }
+  #stats strong {
+    font-size: clamp(20px, 5.6vw, 27px);
+    margin-bottom: 5px;
+  }
+  #stats span {
+    font-size: 12px;
+  }
+  #nearbyCard {
+    right: var(--gutter);
+    max-width: calc(100vw - 2 * var(--gutter));
+    top: var(--bar);
+  }
+  body #toast, body[data-screen='map'] #toast,
+  body[data-screen='map']:has(#map.picking) #toast {
+    bottom: calc(var(--dock) + 10px);
+    left: 50%;
+    width: max-content;
+    max-width: calc(100% - 34px);
+    text-align: center;
+  }
+
+  /* Keep the map in the original canvas coordinate system. */
+  #map {
+    padding: 9px 5px;
+    border-radius: 16px;
+  }
+  #map .topline {
+    gap: 6px;
+  }
+  #map .topline > div:first-child {
+    min-width: 0;
+  }
+  .topline h1, #map.historyView #title:after {
+    font-size: 19px;
+  }
+  #map #subtitle {
+    margin: 2px 0 0;
+    font-size: 11px;
+    line-height: 1.25;
+  }
+  #scope {
+    flex: none;
+  }
+  #scope button {
+    min-height: 33px;
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+  #atlasTools {
+    top: 65px;
+    width: max-content;
+    max-width: calc(100% - 8px);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  #atlasTools button {
+    padding: 0 10px;
+    min-height: 35px;
+  }
+  #map #arena, #map #viewport {
+    inset: 109px 0 52px;
+  }
+  #map.picking #arena, #map.picking #viewport {
+    bottom: 101px;
+  }
+  #map.drawing #arena, #map:has(#scrub:not([hidden])) #arena {
+    bottom: 60px;
+  }
+  #map.picking #roomlist, #map.picking.nomap #roomlist {
+    bottom: 54px;
+    max-height: 46px;
+    left: 4px;
+    right: 4px;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    padding: 3px 0;
+  }
+  #map.picking.nomap #roomlist {
+    bottom: 4px;
+  }
+  #roomlist button {
+    flex: none;
+    min-height: 37px;
+  }
+  #map #empty, #map.picking.nomap #empty {
+    inset: 76px 5px 54px;
+    overflow: auto;
+    justify-content: safe center;
+  }
+  #empty > .ico {
+    width: 42px;
+    height: 42px;
+    margin: 4px;
+    flex: none;
+  }
+  #empty p {
+    margin: 8px 0 13px;
+  }
+  #map .mapbar {
+    inset: auto 3px 5px;
+    gap: 4px;
+  }
+  #map .mapbar button {
+    padding-inline: 9px;
+    min-height: 37px;
+  }
+  #map .mapbar #scale {
+    padding: 0;
+  }
+  #mapHint {
+    bottom: 56px;
+    max-width: 94%;
+    left: 50%;
+    width: max-content;
+    background: var(--panel);
+    border-radius: 12px;
+    padding: 4px 8px;
+  }
+  #map.picking #mapHint {
+    bottom: 103px;
+  }
+  #scrub, #zoneConfirm {
+    bottom: 8px;
+    width: max-content;
+    max-width: 99%;
+  }
+  #zoneConfirm span {
+    white-space: normal;
+  }
+  #scrub input {
+    min-width: 0;
+    width: min(38vw, 260px);
+  }
+  #remote {
+    text-align: center;
+    padding: 10px 12px;
+    overflow-y: auto;
+  }
+  .remoteCentre {
+    position: relative;
+    inset: auto;
+    margin: auto;
+    min-height: calc(100% - 96px);
+  }
+  .pad {
+    --key: clamp(65px, 18vw, 90px);
+    margin: clamp(14px, 4dvh, 60px) 0;
+  }
+  #direction {
+    margin-top: 14px;
+  }
+  .remoteCentre p {
+    position: relative;
+  }
+
+  /* Analytics and the inspector scroll independently. */
+  #insights > .between, #engineering .eng-head {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 8px;
+  }
+  #insights h1, #engineering h1 {
+    font-size: 21px;
+  }
+  #brainNav, .tabs {
+    justify-content: flex-start;
+    overflow: auto;
+    scrollbar-width: thin;
+    max-width: 100%;
+  }
+  #brainNav button, .tabs button {
+    flex: 1 0 auto;
+    padding-inline: 9px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  #health #items, #health #items:has(.part:nth-child(5)) {
+    grid-template-columns: repeat(auto-fit, minmax(min(130px, 45%), 1fr));
+    gap: 10px;
+  }
+  #health .part {
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  #engineering {
+    gap: 11px;
+  }
+  #engineering .tools {
+    flex-wrap: wrap;
+  }
+  .eng-work {
+    overflow-y: auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(400px, 72dvh) auto;
+  }
+  #inspector {
+    overflow: visible;
+    padding: 0;
+  }
+  .tabs {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+  #gridbox table {
+    min-width: 490px;
+  }
+  #eng-filter {
+    padding: 10px;
+  }
+  #eng-filter label, #eng-search {
+    min-width: 0;
+  }
+  #eng-filter select {
+    max-width: 42%;
+  }
+}
+
+@media (max-width: 700px) {
+  #activity, .insGrid, #health, #labGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .scoreRow, #periodStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .tile, .scoreRow .tile {
+    padding: 14px;
+    border-radius: 18px;
+  }
+  #health > .between, #health > .between > div, #ledger .between,
+  #monthCard > .between, #live .between {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  #health #lifeDial {
+    width: clamp(95px, 26vw, 125px);
+  }
+  #dayGrid {
+    column-gap: 3px;
+  }
+  #dayGrid button {
+    min-height: 34px;
+    padding: 0;
+  }
+  .runRow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow-wrap: anywhere;
+  }
+  .compareRow span, .compareRow small, .compareRow strong {
+    width: auto;
+    min-width: 0;
+  }
+  #labSidebar {
+    height: auto;
+  }
+  #labTop, #labKey, #labCompare label {
+    flex-wrap: wrap;
+  }
+  #labStage select, #labSidebar select {
+    max-width: 100%;
+  }
+  #labTabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 550px) {
+  .shortcuts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-radius: 18px;
+    width: min(100%, 400px);
+  }
+  .shortcuts .ico {
+    display: block;
+    flex: none;
+  }
+  .shortcuts button {
+    padding-inline: 5px;
+  }
+  .shortcuts button:nth-child(odd):before {
+    display: none;
+  }
+  #map .mapbar :is(#roomLab, #managePlan) {
+    font-size: 0;
+    gap: 0;
+  }
+  #map #atlasTools {
+    top: 72px;
+  }
+  #map #arena, #map #viewport {
+    top: 116px;
+  }
+  #scope button {
+    padding-inline: 6px;
+    font-size: 11.5px;
+  }
+  #engineering .tools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .eng-head, #insights > .between {
+    padding-inline: 0;
+  }
+  #engineering #measurement {
+    font-size: 12px;
+  }
+  #engineering .tools button {
+    padding-inline: 5px;
+  }
+  #engineering .tabs button {
+    padding-inline: 2px;
+    gap: 3px;
+  }
+
+  /* Keep all dialog fields accessible while the on-screen keyboard is open. */
+  body dialog[open]:is([id]) {
+    padding: 16px;
+    border-radius: 21px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 22px);
+  }
+  dialog .modalTitle {
+    gap: 8px;
+  }
+  dialog .modalTitle h2 {
+    font-size: 19px;
+  }
+  dialog .seg button, #tabs button {
+    min-width: 0;
+    padding-inline: 5px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 12px;
+  }
+  #settingsTabs button {
+    font-size: 12px;
+  }
+  #settingsTabs .ico {
+    display: none;
+  }
+  #modal #tabs[data-step='nearby'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  #modal #tabs[data-step='nearby'] button:not(#manual, [data-tab='nearby']) {
+    min-height: 84px;
+    gap: 7px;
+  }
+  #modal #tabs[data-step='nearby'] button small {
+    right: 6px;
+    top: 5px;
+    font-size: 9px;
+  }
+  #map .mapFloat {
+    top: 118px;
+    max-height: calc(100% - 175px);
+    max-width: calc(100% - 32px);
+    overscroll-behavior: contain;
+  }
+  #map .mapFloat > * {
+    flex-shrink: 0;
+  }
+  #map #scrub input {
+    width: min(29vw, 200px);
+  }
+  #map #scrub button {
+    flex-shrink: 0;
+  }
+  #advancedTabs, #rrKinds {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #advancedTabs button, #rrKinds button {
+    width: auto;
+  }
+  .tuneGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  #robotService, #settingsList:has(h3), #devices, #botList, #nearbyList {
+    max-height: none;
+  }
+  .serviceRow {
+    flex-wrap: wrap;
+  }
+  .serviceRow span {
+    flex-basis: 110px;
+  }
+  .serviceRow button {
+    padding-inline: 8px;
+  }
+  #dockReadings:not(:empty) {
+    grid-template-columns: 1fr minmax(0, 1fr);
+  }
+  #chosenRobot, #alertOptions label, .scenario, #rrFooter, #compatHead {
+    flex-wrap: wrap;
+  }
+  #chosenRobot > div, .scenario div {
+    flex: 1 1 145px;
+  }
+  #modal #cardQR, #alertOptions select {
+    width: 100%;
+  }
+  .capRow {
+    grid-template-columns: 1fr 1.15fr;
+    gap: 10px;
+  }
+  #compat[open] {
+    display: block;
+  }
+  #compatHead > span {
+    display: none;
+  }
+  #capList {
+    max-height: none;
+  }
+  #botList, .directoryGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .directoryGrid {
+    height: auto;
+    grid-template-rows: clamp(142px, 28dvh, 300px) auto;
+  }
+  #modelCard {
+    overflow: visible;
+  }
+  #modelList button, #botList button {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  #nearbyList .foundBot {
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .foundBot span {
+    flex: 1 1 135px;
+  }
+  #modal #preferences input, #macPanel .switch input {
+    flex: none;
+  }
+}
+@media (max-width: 410px) {
+  .brand img, #actions .pair .ico {
+    display: none;
+  }
+  .brand, .account {
+    gap: 4px;
+  }
+  #brandName {
+    max-width: 26vw;
+  }
+  #actions button {
+    font-size: 12px;
+    padding-inline: 3px;
+  }
+  #nav button:not(.selected) {
+    min-width: 32px;
+  }
+  #nav button.selected {
+    font-size: 11px;
+    gap: 4px;
+  }
+  #webMode {
+    padding-inline: 8px;
+  }
+  .topline h1 {
+    font-size: 16px;
+  }
+  #atlasTools button {
+    padding-inline: 8px;
+  }
+  #map #subtitle {
+    font-size: 10px;
+  }
+  #zoneConfirm button {
+    padding-inline: 7px;
+  }
+  #settingsTabs button {
+    font-size: 11px;
+  }
+  .shortcuts button {
+    gap: 4px;
+  }
+  #stats span {
+    gap: 3px;
+  }
+}
+@media (max-height: 570px) {
+  #insights, #engineering {
+    overflow: auto;
+  }
+  #insights > .scrollBody, #engineering .eng-work {
+    flex: none;
+    overflow: visible;
+  }
+  #engineering .sheet {
+    height: max(380px, 78dvh);
+  }
+  #remote {
+    overflow: auto;
+  }
+  #remote .remoteCentre {
+    position: relative;
+    inset: auto;
+  }
+}
+@media (min-width: 881px) and (max-height: 570px) {
+  main:not(.analysisPage, .diagnostic) {
+    grid-template-rows: minmax(395px, 1fr);
+    overflow: auto;
+  }
+}

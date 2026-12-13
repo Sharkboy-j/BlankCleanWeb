@@ -1,0 +1,46 @@
+body.blankWidget {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: 1fr 1fr auto;
+  align-items: center;
+  padding: 14px;
+  gap: 5px;
+  overflow: auto;
+}
+.blankWidget img {
+  grid-area: 1 / 1 / 3 / 2;
+  width: min(60px, 85%);
+  justify-self: center;
+}
+.blankWidget strong,
+.blankWidget span {
+  grid-column: 2 / 4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.blankWidget strong {
+  align-self: end;
+  font-size: 16px;
+}
+.blankWidget span {
+  align-self: start;
+  color: var(--off);
+  font-size: 13px;
+}
+.blankWidget button {
+  padding: 0 4px;
+  min-height: 39px;
+}
+.blankWidget button:first-of-type {
+  color: white;
+  background: var(--blue);
+}
+#webPassword .note { color: var(--off) }
+#webPassword output {
+  display: block;
+  color: var(--red);
+  font-size: 13px;
+}
+#webPassword output:empty { display: none }

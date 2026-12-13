@@ -1,0 +1,12 @@
+{
+  "name": "BlankClean",
+  "short_name": "BlankClean",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#edf0f4",
+  "theme_color": "#136ff1",
+  "icons": [
+    {"src":"/web/icon.png","sizes":"512x512","type":"image/png"},
+    {"src":"/mark.png","sizes":"64x64","type":"image/png"}
+  ]
+}
