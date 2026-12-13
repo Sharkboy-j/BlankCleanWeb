@@ -30,6 +30,7 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry \
     cp web/target/release/blankclean-web /src/blankclean-web
 
 FROM bridge
+ENV BC_XIAOMI_EVENTS=/app/private/xiaomi-events.json
 LABEL org.opencontainers.image.source="https://github.com/Sharkboy-j/BlankCleanWeb" \
       org.opencontainers.image.title="BlankClean Web" \
       org.opencontainers.image.description="Self-hosted web controller for robot vacuums" \
