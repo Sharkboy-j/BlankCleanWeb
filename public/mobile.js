@@ -84,9 +84,9 @@
       fingers.set(event.pointerId, event)
       if (multiple === false) return
       event.stopImmediatePropagation()
-      if (fingers.size !== 2 || atlas.editing || previousPair == null) return
+      if (fingers.size !== 2 || previousPair == null) return
       const next = geometry()
-      if (previousPair.distance > 0) setZoom(zoom * next.distance / previousPair.distance)
+      if (atlas.editing === false && previousPair.distance > 0) setZoom(zoom * next.distance / previousPair.distance)
       const shiftX = next.x - previousPair.x
       const shiftY = next.y - previousPair.y
       if (surface.id === 'arena') atlas.panBy(shiftX, shiftY)

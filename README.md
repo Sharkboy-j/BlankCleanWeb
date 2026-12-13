@@ -10,7 +10,7 @@
   <a href="https://github.com/tbhworld/BlankClean">Desktop project</a>
 </p>
 <p align="center">
-  <img src="https://img.shields.io/badge/BlankClean-1.5.0-2272d5?labelColor=303b4b" alt="BlankClean 1.5.0">
+  <img src="https://img.shields.io/badge/BlankClean-1.5.1-2272d5?labelColor=303b4b" alt="BlankClean 1.5.1">
   <img src="https://img.shields.io/badge/Linux-Docker_Compose-2272d5?labelColor=303b4b" alt="Docker Compose on Linux">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-32865d?labelColor=303b4b" alt="MIT license"></a>
 </p>
@@ -24,7 +24,7 @@ Run one server on the same network as your robot. Open it on a phone, tablet or 
 
 | Feature | What you can do |
 | --- | --- |
-| Maps | Switch between 2D and 3D, select rooms, draw a zone and review recorded routes. |
+| Maps | Save a shared rotation for 2D, 3D and zones. Select rooms, adjust cleaning settings after drawing a zone and review recorded routes. |
 | Cleaning | Choose suction, water level and passes. Manage schedules and quiet hours on supported robots. |
 | Dock | Empty the dustbin, wash and dry mop pads, and check supplies. |
 | Browser | Use touch gestures, install a home screen shortcut and enable notifications where supported. |
@@ -62,6 +62,8 @@ This is a single-household service. Anyone with the password can control all sav
 | IP and token | Local control on compatible miIO models. Xiaomi Home maps require a cloud session. |
 | Dreamehome, MOVAhome, TROUVER | Sign in with the service that owns the device. |
 | Roborock, ECOVACS HOME, Eufy Clean, Smart Life / Tuya | Available controls depend on the linked model, region and account service. |
+
+**Dreame L50s** supports holding a direction for up to 15 seconds and viewing the robot on the 3D map. Keep it in sight as controls can lag. An L50s Pro Ultra owner reported an unexpected docking route. Until the cause is known, use Dreamehome or the robot’s dock button and supervise its return. [Details](https://github.com/tbhworld/BlankClean/blob/v1.5.1/docs/dreamehome.md).
 
 **DEERMA X90 Ultra** (`deerma.vacuum.a2505`) supports Xiaomi Home maps, room and zone cleaning, dock controls and obstacle labels with confidence scores when provided. On saved maps, edit carpets, thresholds, virtual walls and restricted areas. During cleaning, the client requests a map every five seconds. The server covers delayed timers in a hidden tab. Cloud latency can delay updates. A saved browser plan is for viewing only. Live camera video is unavailable.
 

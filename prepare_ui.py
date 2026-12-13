@@ -74,7 +74,7 @@ adapt("privacy.js", [
 # Two-finger panning uses the same camera offset as Shift-dragging with the mouse.
 adapt("atlas.js", [
     ("  stageEl.onpointerdown = (e) => {", """  function panBy(x, y, origin = pan) {
-    if (mode === 'zone' || following() || window.worldUI?.moving || cam == null || stageEl.clientWidth === 0) return
+    if (following() || window.worldUI?.moving || cam == null || stageEl.clientWidth === 0) return
     const scale = (cam.right - cam.left) / stageEl.clientWidth
     const v = -x * scale
     const w = (-y * scale) / Math.sin(alt)
@@ -85,7 +85,7 @@ adapt("atlas.js", [
     paint()
   }
   stageEl.onpointerdown = (e) => {"""),
-    (("    if (shift) {", "    } else {\n      az = a - "),
+    (("    if (shift) {", "    } else {\n      az = (a - "),
         "    if (shift) {\n      return panBy(e.clientX - x, e.clientY - y, [px, py])\n"),
     ("  stageEl.onpointercancel = () => {", """  stageEl.onpointercancel = () => {
     if (mode === 'zone' && start) {

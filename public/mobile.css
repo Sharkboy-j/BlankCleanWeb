@@ -377,6 +377,33 @@ button {
     position: relative;
   }
 
+  #remote.hasView #pilotView {
+    position: relative;
+    inset: auto;
+    height: clamp(180px, 32dvh, 360px);
+    margin-block: 10px;
+  }
+  #remote.hasView .remoteCentre {
+    position: relative;
+    inset: auto;
+    min-height: 0;
+    height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    gap: 8px;
+  }
+  #remote.hasView .pad {
+    grid-row: auto;
+    --key: clamp(54px, 8dvh, 72px);
+  }
+  #remote.hasView #arm {
+    width: min(100%, 300px);
+  }
+  #pilotCamera button {
+    padding-inline: 8px;
+    min-height: 35px;
+  }
+
   /* Analytics and the inspector scroll independently. */
   #insights > .between, #engineering .eng-head {
     align-items: stretch;
