@@ -688,6 +688,13 @@ button {
   #compatHead > span {
     display: none;
   }
+  #capList:has(.capRow[data-key]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .capRow[data-key] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow-wrap: anywhere;
+  }
   #capList {
     max-height: none;
   }
