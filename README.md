@@ -73,6 +73,8 @@ Keep a tab open for browser notifications, voice commands and the optional AWAY 
 
 ### DEERMA X90 Ultra controls and diagnostics
 
+The dock panel shows the status of each water tank separately. “OK” means the tank reports no problem. The robot does not provide a confirmed fill percentage for either tank.
+
 **Stop** cancels the current dock operation, including hair cutting, washing, drying or emptying the dustbin. When the dock is idle, it stops cleaning. BlankClean checks the robot’s status after the request and warns if the dock still reports an active operation.
 
 Service includes a setup guide, room presets and maintenance tips. Review suggested room settings before saving them. Map style lets you show cleaning order and settings or hide room names, carpets and thresholds, and obstacles. Locking a local plan prevents replacement and deletion only in this client.
