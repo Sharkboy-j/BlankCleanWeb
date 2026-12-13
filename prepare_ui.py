@@ -87,14 +87,5 @@ adapt("atlas.js", [
   stageEl.onpointerdown = (e) => {"""),
     (("    if (shift) {", "    } else {\n      az = (a - "),
         "    if (shift) {\n      return panBy(e.clientX - x, e.clientY - y, [px, py])\n"),
-    ("  stageEl.onpointercancel = () => {", """  stageEl.onpointercancel = () => {
-    if (mode === 'zone' && start) {
-      box = null
-      dispose(zoneMesh)
-      zoneMesh = null
-      el('zoneConfirm').hidden = true
-      el('sendZone').disabled = true
-      paint()
-    }"""),
     ("    sync,\n", "    sync,\n    panBy,\n"),
 ])

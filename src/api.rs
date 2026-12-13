@@ -29,7 +29,14 @@ pub async fn dispatch(host: Host, name: &str, args: Value) -> Result<Value> {
         "plan_report" => return plan_report(host, unit()?).await,
         "diagnose" => return diagnose(host, unit()?).await,
         "clean_zone" => {
-            clean_zone(host, unit()?, arg(&args, "stamp")?, arg(&args, "area")?).await?
+            clean_zone(
+                host,
+                unit()?,
+                arg(&args, "stamp")?,
+                arg(&args, "area")?,
+                arg(&args, "additional")?,
+            )
+            .await?
         }
         "device" => {
             return device(
@@ -42,6 +49,7 @@ pub async fn dispatch(host: Host, name: &str, args: Value) -> Result<Value> {
             )
             .await;
         }
+        "deerma_cloud" => return deerma_cloud(host, unit()?, op()?, arg(&args, "key")?).await,
         "deerma_tool" => {
             return deerma_tool(
                 host,
