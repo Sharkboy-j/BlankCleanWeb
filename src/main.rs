@@ -5,7 +5,7 @@ mod lan {
 }
 #[path = "../../desktop/src/miot.rs"]
 mod miot;
-#[path = "../../desktop/src/deerma_events.rs"]
+#[path = "../../desktop/src/deerma/events.rs"]
 mod deerma_events;
 mod password;
 mod privacy;
