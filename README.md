@@ -77,7 +77,7 @@ The dock panel shows the status of each water tank separately. “OK” means th
 
 **Stop** cancels the current dock operation, including hair cutting, washing, drying or emptying the dustbin. When the dock is idle, it stops cleaning. BlankClean checks the robot’s status after the request and warns if the dock still reports an active operation.
 
-Open **Map → Edit map** to merge adjoining rooms or draw a line across a room to split it. The tools appear beside the robot’s map or below it on a phone. Draw carpets, thresholds, virtual walls, no-go zones and no-mop zones on the same plan. Drag the white handles to adjust boundaries. Confirm one operation at a time. Saving requires the current saved Xiaomi Home map and an idle robot.
+Open **Map → Edit map** to merge adjoining rooms or draw a line across a room to split it. The tools appear beside the robot’s map or below it on a phone. Draw carpets, thresholds, virtual walls, no-go zones and no-mop zones on the same plan. Drag the white handles to adjust boundaries. Confirm one operation at a time. The editor stays open while Xiaomi Home updates the map. If the update is delayed, **Refresh map** fetches the map again without resending the edit. Saving requires the current saved Xiaomi Home map and an idle robot.
 
 Service includes a setup guide, room presets and maintenance tips. Review suggested room settings before saving them. Map style lets you show cleaning order and settings or hide room names, carpets and thresholds, and obstacles. Locking a local plan prevents replacement and deletion only in this client.
 
