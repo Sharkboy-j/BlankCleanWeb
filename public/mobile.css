@@ -23,6 +23,16 @@ button {
   touch-action: manipulation;
 }
 @media (pointer: coarse) {
+  #markingPanel select {
+    font-size: 16px;
+  }
+  #markingPanel .markingTools button {
+    min-width: 42px;
+    min-height: 42px;
+  }
+  #markingLayer, #markingRooms {
+    overscroll-behavior-x: contain;
+  }
   input:not([type='checkbox'], [type='range']), select, textarea {
     font-size: 16px;
   }
@@ -243,6 +253,48 @@ button {
     text-align: center;
   }
 
+  body[data-screen='map'] main:has(#map.marking) {
+    grid-template-rows: minmax(245px, 1fr) auto;
+  }
+  #map.marking #viewport {
+    inset: 44px 4px 50px;
+  }
+  #map.marking #subtitle {
+    display: none;
+  }
+  #markingPanel {
+    padding: 10px 12px;
+    gap: 7px;
+    border-radius: 20px;
+  }
+  #markingPanel h2 {
+    font-size: 17px;
+  }
+  #markingLayer, #markingRooms {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    border: 0;
+    padding: 2px;
+    scroll-snap-type: x proximity;
+  }
+  #markingLayer button, #markingRooms button {
+    flex: none;
+    white-space: nowrap;
+    scroll-snap-align: start;
+  }
+  #markingLayer button {
+    flex-direction: column;
+    padding: 5px 8px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  #markingAdd span {
+    display: none;
+  }
+  #markingNote {
+    font-size: 12px;
+  }
   /* Keep the map in the original canvas coordinate system. */
   #map {
     padding: 9px 5px;
