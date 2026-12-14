@@ -23,7 +23,7 @@ button {
   touch-action: manipulation;
 }
 @media (pointer: coarse) {
-  #markingPanel select {
+  #markingFields input, #markingPanel select {
     font-size: 16px;
   }
   #markingPanel .markingTools button {
@@ -266,6 +266,17 @@ button {
     padding: 10px 12px;
     gap: 7px;
     border-radius: 20px;
+  }
+  body[data-screen='map'] main:has(#map.marking):has(#markingDetails:not([hidden])) {
+    grid-template-rows: minmax(190px, 1fr) auto;
+  }
+  #markingPanel:has(#markingDetails:not([hidden])) {
+    height: clamp(310px, 52dvh, 500px);
+    padding-block: 8px;
+    gap: 6px;
+  }
+  #markingDetails .seg button {
+    min-height: 35px;
   }
   #markingPanel h2 {
     font-size: 17px;

@@ -79,6 +79,9 @@ The dock panel shows the status of each water tank separately. “OK” means th
 
 Open **Map → Edit map** to merge adjoining rooms or draw a line across a room to split it. The tools appear beside the robot’s map or below it on a phone. Draw carpets, thresholds, virtual walls, no-go zones and no-mop zones on the same plan. Drag the white handles to adjust boundaries. Confirm one operation at a time. The editor stays open while Xiaomi Home updates the map. If the update is delayed, **Refresh map** fetches the map again without resending the edit. Saving requires the current saved Xiaomi Home map and an idle robot.
 
+- **Room settings**. Select a room on the map. Under **Cleaning**, set the mode, suction, water level, passes and route. Switch rooms and save the changes together. If the robot returned incomplete settings, fill in the gaps manually or by room type. Under **Name and type**, save the selected room’s name and icon separately.
+- **Cleaning order**. Numbers on the map show the saved order when available. The first tap starts a new sequence. Select all rooms in the order you want and confirm. Tap a room again to remove it and renumber the rest.
+
 Service includes a setup guide, room presets and maintenance tips. Review suggested room settings before saving them. Map style lets you show cleaning order and settings or hide room names, carpets and thresholds, and obstacles. Locking a local plan prevents replacement and deletion only in this client.
 
 BIT is for technicians attending the robot. Wheels, brushes or the pump may start. Calibration requires the service instructions and equipment. Confirm entry and one operation separately. Keep the app open until BIT exits. The app requests exit 20 seconds after the command. Check the robot if the connection drops. A missing result does not indicate success.
