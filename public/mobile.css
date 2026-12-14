@@ -579,6 +579,51 @@ button {
   }
 }
 @media (max-width: 550px) {
+  #gridbox[data-view='actions'] table,
+  #gridbox[data-view='actions'] tbody {
+    display: block;
+    min-width: 0;
+  }
+  #gridbox[data-view='actions'] thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  #gridbox[data-view='actions'] tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 4px 10px;
+    padding: 11px 15px;
+    border-bottom: 1px solid var(--line);
+  }
+  #gridbox[data-view='actions'] tbody td {
+    width: auto;
+    height: auto;
+    padding: 0;
+    border: 0;
+  }
+  #gridbox[data-view='actions'] td:first-child {
+    grid-area: 1 / 2;
+    text-align: right;
+  }
+  #gridbox[data-view='actions'] td:nth-child(2) {
+    font-weight: 500;
+  }
+  #gridbox[data-view='actions'] tbody td:nth-child(4) {
+    width: auto;
+    white-space: nowrap;
+    text-align: right;
+  }
+  #gridbox[data-view='actions'] td:nth-child(4)::before {
+    content: attr(data-label) " ";
+  }
+  #gridbox[data-view='actions'] td:last-child {
+    grid-column: 1 / -1;
+  }
+
   .shortcuts {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
