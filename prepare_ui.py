@@ -51,10 +51,11 @@ adapt("fleet.js", [
     ("for (const entry of cache.robots || [])", "for (const entry of blankWeb.savedRobots(cache.robots))"),
     ("scanning || authBusy || !window.__TAURI__?.core", "scanning || authBusy"),
 ])
-adapt("ease.js", [
-    ("const t = (ru, en) => (bcLanguage === 'ru' ? ru : en)",
-     "const t = (ru, en) => blankWeb.translate(bcLanguage === 'ru' ? ru : en)"),
-])
+for script in ("ease.js", "service.js"):
+    adapt(script, [
+        ("const t = (ru, en) => (bcLanguage === 'ru' ? ru : en)",
+         "const t = (ru, en) => blankWeb.translate(bcLanguage === 'ru' ? ru : en)"),
+    ])
 adapt("desktop.js", [
     (("  const native = ", "  const dialog = "), "  const send = blankWeb.desktop\n"),
     ("if (n.checked && k !== 'record')", "if (n.checked && k === 'away')"),

@@ -3,17 +3,24 @@ mod keychain;
 mod lan {
     include!(concat!(env!("OUT_DIR"), "/lan.rs"));
 }
-#[path = "../../desktop/src/miot.rs"]
-mod miot;
-#[path = "../../desktop/src/deerma/events.rs"]
-mod deerma_events;
+mod miot {
+    include!(concat!(env!("BC_DESKTOP_SRC"), "/miot.rs"));
+}
+mod deerma_events {
+    include!(concat!(env!("BC_DESKTOP_SRC"), "/deerma/events.rs"));
+}
 mod password;
 mod privacy;
-#[path = "../../desktop/src/profiles.rs"]
-mod profiles;
+mod profiles {
+    include!(concat!(env!("BC_DESKTOP_SRC"), "/profiles.rs"));
+}
 mod server;
 mod vendor {
     include!(concat!(env!("OUT_DIR"), "/vendor.rs"));
+}
+mod xiaomi {
+    use crate::Host;
+    include!(concat!(env!("OUT_DIR"), "/xiaomi.rs"));
 }
 
 use miot::Robot;

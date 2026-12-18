@@ -11,6 +11,7 @@ pub async fn dispatch(host: Host, name: &str, args: Value) -> Result<Value> {
     match name {
         "discover" => return Ok(json!(discover(host).await?)),
         "cloud_privacy" => return privacy::cloud_privacy(host, arg(&args, "blocked")?).await,
+        "xiaomi_mode" => return xiaomi::xiaomi_mode(host, unit()?, arg(&args, "mode")?).await,
         "pair" => {
             return pair(
                 host,
@@ -20,6 +21,7 @@ pub async fn dispatch(host: Host, name: &str, args: Value) -> Result<Value> {
                 arg(&args, "index")?,
                 arg(&args, "save")?,
                 arg(&args, "slot")?,
+                arg(&args, "mode")?,
             )
             .await;
         }

@@ -1,6 +1,6 @@
 [package]
 name = "blankclean-web"
-version = "1.5.2"
+version = "1.6.2"
 edition = "2024"
 rust-version = "1.88"
 publish = false

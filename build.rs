@@ -14,13 +14,38 @@ fn commands(source: &str) -> String {
         .replace("#[tauri::command]\n", "")
         .replace("tauri::State<State>", "&State")
         .replace("tauri::AppHandle", "Host")
-        .replace("app.state::<State>()", "app.as_ref()")
+        .replace("app.state::<State>()", "app")
         .replace("tauri::async_runtime::spawn_blocking", "tokio::task::spawn_blocking")
 }
 
 fn main() {
     let out = PathBuf::from(env::var_os("OUT_DIR").unwrap());
-    let desktop = include_str!("../desktop/src/main.rs");
+    // Используем один каталог исходников для нативной сборки и Compose.
+    println!("cargo:rerun-if-env-changed=BC_DESKTOP");
+    println!("cargo:rerun-if-changed=.env");
+    let desktop_dir = env::var("BC_DESKTOP").ok().or_else(|| {
+        let config = fs::read_to_string(".env").ok()?;
+        config.lines().find_map(|line| {
+            let path = line.trim().strip_prefix("BC_DESKTOP=")?;
+            Some(path.trim().trim_matches(['\'', '"']).to_owned())
+        })
+    });
+    let root = match desktop_dir.as_deref() {
+        None | Some("") => "../desktop",
+        Some(path) => path,
+    };
+    let src = PathBuf::from(root)
+        .join("src")
+        .canonicalize()
+        .expect("Укажите в BC_DESKTOP путь к BlankClean 1.6.2");
+    println!("cargo:rerun-if-changed={}", src.display());
+    println!("cargo:rustc-env=BC_DESKTOP_SRC={}", src.display());
+    let read = |file: &str| {
+        let path = src.join(file);
+        fs::read_to_string(&path)
+            .unwrap_or_else(|e| panic!("Не удалось прочитать {}: {e}", path.display()))
+    };
+    let desktop = read("main.rs");
     let (_, body) = desktop.split_once("use security_framework::passwords as keychain;")
         .expect("Не найдено начало контроллера desktop");
     let (body, _) = body.split_once("\nfn main() {").expect("Не найдена точка запуска Tauri");
@@ -37,14 +62,18 @@ fn main() {
         "let missing = e.kind() == std::io::ErrorKind::NotFound;",
     );
     fs::write(out.join("controller.rs"), controller).unwrap();
-    fs::write(out.join("vendor.rs"), commands(include_str!("../desktop/src/vendor.rs"))).unwrap();
+    fs::write(out.join("vendor.rs"), commands(&read("vendor.rs"))).unwrap();
+    let mut xiaomi = commands(&read("xiaomi.rs"));
+    replace_once(&mut xiaomi, "    use tauri::Manager;\n", "");
+    fs::write(out.join("xiaomi.rs"), xiaomi).unwrap();
 
-    let (gate, _) = include_str!("../desktop/src/privacy.rs").split_once("#[tauri::command]")
+    let privacy = read("privacy.rs");
+    let (gate, _) = privacy.split_once("#[tauri::command]")
         .expect("Не найдена граница между общим режимом приватности и командами Tauri");
     fs::write(out.join("gate.rs"), gate).unwrap();
 
     // The server lacks the Swift Bonjour module on macOS, so use if_addrs there too.
-    let lan = include_str!("../desktop/src/lan.rs")
+    let lan = read("lan.rs")
         .replace("#[cfg(not(target_os = \"macos\"))]", "")
         .replace("#[cfg(target_os = \"macos\")]", "#[cfg(any())]");
     fs::write(out.join("lan.rs"), lan).unwrap();

@@ -9,9 +9,11 @@ fn clear_cloud(state: &State) -> Result<()> {
     let mut current = lock(&state.robot)?;
     if let Some(robot) = current.as_mut() {
         robot.map_enabled = false;
+        robot.route = Default::default();
     }
     for (robot, _) in lock(&state.others)?.values_mut() {
         robot.map_enabled = false;
+        robot.route = Default::default();
     }
     *lock(&state.map)? = None;
     Ok(())

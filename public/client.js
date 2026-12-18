@@ -39,7 +39,7 @@
       args = { ...args, hidden: document.hidden }
       syncMapVisibility()
     }
-    if (name === 'pair' || name === 'map_access' || (name === 'device' && args.op === 'disconnect'))
+    if (name === 'pair' || name === 'map_access' || name === 'xiaomi_mode' || (name === 'device' && args.op === 'disconnect'))
       backgroundUnit = null
     const res = await fetch('/api/' + name, {
       method: 'POST',
@@ -54,6 +54,8 @@
     }
     if (res.ok === false) throw 'BlankClean · HTTP ' + res.status
     const reply = await res.json()
+    // При недоступном Wi-Fi контроллер возвращает причину вместе с предложением входа через Xiaomi Home.
+    if (name === 'pair' && reply?.offerXiaomi === true) return reply
     if (typeof reply?.error === 'string') throw reply.error
     return reply
   }

@@ -254,7 +254,7 @@ fn map_interval(model: &str) -> Option<Duration> {
         interval: Option<u64>,
     }
     static INTERVALS: LazyLock<HashMap<String, Timing>> = LazyLock::new(|| {
-        serde_json::from_str(include_str!("../../desktop/src/models.json"))
+        serde_json::from_str(include_str!(concat!(env!("BC_DESKTOP_SRC"), "/models.json")))
             .expect("compiled vacuum registry")
     });
     INTERVALS
@@ -361,7 +361,7 @@ async fn invoke(
             return StatusCode::GONE.into_response();
         };
         page.last = Instant::now();
-        if matches!(name.as_str(), "pair" | "map_access")
+        if matches!(name.as_str(), "pair" | "map_access" | "xiaomi_mode")
             || (name == "device" && args["op"] == "disconnect")
         {
             page.hidden = None;
@@ -520,8 +520,10 @@ async fn invoke(
         }
         result
     } else {
-        if matches!(name.as_str(), "device" | "clean_zone" | "deerma_tool")
-            && args["op"] != "poll"
+        if matches!(
+            name.as_str(),
+            "device" | "clean_zone" | "deerma_tool" | "roborock_tool" | "xiaomi_mode"
+        ) && (name != "device" || args["op"] != "poll")
             && server
                 .remote
                 .lock()
@@ -596,7 +598,30 @@ async fn shutdown(server: Server) {
             let _ = crate::device(host, unit, "exit".into(), 0, vec![], None).await;
         }
     }
+    drop(lease);
     server.gate.lock().unwrap().stop_all();
+    // После остановки процесса таймер выхода из BIT уже не сработает.
+    let hosts: Vec<_> = server
+        .clients
+        .lock()
+        .unwrap()
+        .pages
+        .values()
+        .map(|page| page.host.clone())
+        .collect();
+    let _ = tokio::task::spawn_blocking(move || {
+        let mut handled = std::collections::HashSet::new();
+        for host in hosts {
+            if let Ok(mut current) = host.robot.lock()
+                && let Some(robot) = current.as_mut()
+                && robot.bit_active()
+                && handled.insert(robot.did)
+            {
+                let _ = robot.deerma_tool("quitBitMode", &json!({"confirmed": true}));
+            }
+        }
+    })
+    .await;
 }
 
 pub async fn serve() -> io::Result<()> {

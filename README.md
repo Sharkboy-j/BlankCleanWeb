@@ -10,7 +10,7 @@
   <a href="https://github.com/tbhworld/BlankClean">Desktop project</a>
 </p>
 <p align="center">
-  <img src="https://img.shields.io/badge/BlankClean-1.5.2-2272d5?labelColor=303b4b" alt="BlankClean 1.5.2">
+  <img src="https://img.shields.io/badge/BlankClean-1.6.2-2272d5?labelColor=303b4b" alt="BlankClean 1.6.2">
   <img src="https://img.shields.io/badge/Linux-Docker_Compose-2272d5?labelColor=303b4b" alt="Docker Compose on Linux">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-32865d?labelColor=303b4b" alt="MIT license"></a>
 </p>
@@ -58,12 +58,16 @@ This is a single-household service. Anyone with the password can control all sav
 
 | Connection | Notes |
 | --- | --- |
-| Xiaomi Home | Select the account region, scan the QR code and confirm the robot's LAN address. Local miIO commands and cloud maps use separate paths. |
+| Xiaomi Home | Choose your region and scan the QR code. Compatible models offer Auto, Wi-Fi and Cloud modes. Map downloads have a separate switch. |
 | IP and token | Local control on compatible miIO models. Xiaomi Home maps require a cloud session. |
 | Dreamehome, MOVAhome, TROUVER | Sign in with the service that owns the device. |
 | Roborock, ECOVACS HOME, Eufy Clean, Smart Life / Tuya | Available controls depend on the linked model, region and account service. |
 
-**Dreame L50s** supports holding a direction for up to 15 seconds and viewing the robot on the 3D map. Keep it in sight as controls can lag. An L50s Pro Ultra owner reported an unexpected docking route. Until the cause is known, use Dreamehome or the robot’s dock button and supervise its return. [Details](https://github.com/tbhworld/BlankClean/blob/v1.5.1/docs/dreamehome.md).
+**Xiaomi Home.** Auto checks the home network first and can switch to the cloud if a status read fails. The server does not retry unconfirmed commands. Older connections default to Wi-Fi. Change the mode in **Connection → Control**. X90 commands still use the local network. Local network only disables cloud access for all tabs.
+
+**Maps and devices.** On compatible Dreamehome, MOVAhome and TROUVER 2D maps, tap a room to select it and tap again to deselect. Picking a map point does not move the robot. Favorite points and furniture layouts stay in your browser. Rotate the 3D model and select components in **Device**. Check available controls in **Capabilities**.
+
+**Dreame L50s** supports holding a direction for up to 15 seconds and viewing the robot on the 3D map. Keep it in sight as controls can lag. An L50s Pro Ultra owner reported an unexpected docking route. Until the cause is known, use Dreamehome or the robot’s dock button and supervise its return. [Details](https://github.com/tbhworld/BlankClean/blob/097d2e4ad6652adf5c9283efcd7175d96ed7400b/docs/dreamehome.md).
 
 The experimental **DEERMA X90 Ultra** profile (`deerma.vacuum.a2505`) includes a 3D view of the robot and dock. It supports Xiaomi Home maps, room and zone cleaning, dock controls and obstacle labels with confidence scores when provided. On saved maps, edit carpets, thresholds, virtual walls and restricted areas. During cleaning, the client requests a map about every five seconds. The server covers delayed timers in a hidden tab. Cloud latency can delay updates. A saved browser plan is for viewing only. Live camera video is unavailable.
 
@@ -104,7 +108,7 @@ Sign in again after a restart. To change the bind address or renew the certifica
 
 ## Development
 
-For a source build, place a compatible [BlankClean](https://github.com/Sharkboy-j/BlankClean) checkout at `../desktop` or set `BC_DESKTOP` to another path. The second Compose file adds the build context and uses the local image tag `blankclean-web:local`. Native Rust builds require the sibling `../desktop` checkout.
+For a source build, place [BlankClean 1.6.2](https://github.com/tbhworld/BlankClean/tree/097d2e4ad6652adf5c9283efcd7175d96ed7400b) in `../desktop` or set `BC_DESKTOP` to its source directory. Compose and Cargo read the environment variable or a `BC_DESKTOP=path` line in `.env`. Paths are relative to the web project directory. The second Compose file adds the build context and uses the local image tag `blankclean-web:local`.
 
 ```sh
 docker compose -f docker-compose.yml -f compose.build.yaml up -d --build
@@ -116,4 +120,4 @@ docker compose -f docker-compose.yml -f compose.build.yaml up -d --build
 
 ## Credits
 
-An independent web adaptation of [BlankClean by tbhworld](https://github.com/tbhworld/BlankClean). The icon and demo image come from that project. Web source is distributed under the [MIT license](LICENSE). Third-party components retain their own licenses. See the [desktop notices](https://github.com/Sharkboy-j/BlankClean/tree/96cc5c9e963527f054ab153acd214604258c9d6d/licenses), including the CloudBridge distribution terms.
+An independent web adaptation of [BlankClean by tbhworld](https://github.com/tbhworld/BlankClean). The icon and demo image come from that project. Web source is distributed under the [MIT license](LICENSE). Third-party components retain their own licenses. See the [desktop notices](https://github.com/tbhworld/BlankClean/tree/097d2e4ad6652adf5c9283efcd7175d96ed7400b/licenses), including the CloudBridge distribution terms.

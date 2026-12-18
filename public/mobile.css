@@ -3,8 +3,8 @@
   --safe-top: env(safe-area-inset-top, 0px);
   -webkit-text-size-adjust: 100%;
 }
-:root header,
-:root[data-platform] header {
+:root body > header,
+:root[data-platform] body > header {
   padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
 }
 main {
@@ -63,7 +63,7 @@ button {
     --gutter: clamp(10px, 3vw, 20px);
     --dock: calc(64px + var(--safe-bottom));
   }
-  header {
+  body > header {
     padding-top: var(--safe-top);
     gap: 8px;
   }
@@ -394,6 +394,28 @@ button {
   #map .mapbar #scale {
     padding: 0;
   }
+  #map #pointMenu {
+    top: 116px;
+    right: 4px;
+    width: min(236px, 48%);
+    max-height: calc(100% - 170px);
+    padding: 7px;
+    overscroll-behavior: contain;
+  }
+  #map #pointMenu.onLeft {
+    left: 4px;
+    right: auto;
+  }
+  #map.pickingPoint #pointMenu {
+    inset: 4px 4px auto;
+    width: auto;
+    max-height: 100px;
+  }
+  #pointMenu button {
+    min-height: 40px;
+    padding-inline: 5px;
+    gap: 5px;
+  }
   #mapHint {
     bottom: 56px;
     max-width: 94%;
@@ -530,7 +552,7 @@ button {
 }
 
 @media (max-width: 700px) {
-  #activity, .insGrid, #health, #labGrid {
+  #activity, .insGrid, #health, #labGrid, #lab.editingPlan #labGrid {
     grid-template-columns: minmax(0, 1fr);
     gap: 10px;
   }
@@ -565,8 +587,42 @@ button {
     width: auto;
     min-width: 0;
   }
-  #labSidebar {
+  #labSidebar, #lab.editingPlan #labSidebar {
     height: auto;
+  }
+  #lab.editingPlan #labStage {
+    height: clamp(280px, 48dvh, 480px);
+  }
+  #labTools {
+    flex-wrap: wrap;
+    padding: 6px;
+    justify-content: center;
+  }
+  #planCount {
+    order: 1;
+    flex-basis: 100%;
+    text-align: center;
+    margin: 0;
+  }
+  #labEditor #editActions, #capScan {
+    flex-wrap: wrap;
+  }
+  #labEditor #labItems button {
+    touch-action: pan-y;
+  }
+  #partsDialog .partImage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: clamp(180px, 33dvh, 300px) auto;
+    height: auto;
+    gap: 10px;
+  }
+  #hotSelect {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+  #hotSelect button {
+    flex: none;
+    min-height: 40px;
   }
   #labTop, #labKey, #labCompare label {
     flex-wrap: wrap;
@@ -790,9 +846,6 @@ button {
     grid-template-columns: 1fr 1.15fr;
     gap: 10px;
   }
-  #compat[open] {
-    display: block;
-  }
   #compatHead > span {
     display: none;
   }
@@ -804,7 +857,7 @@ button {
     overflow-wrap: anywhere;
   }
   #capList {
-    max-height: none;
+    min-height: 140px;
   }
   #botList, .directoryGrid {
     grid-template-columns: minmax(0, 1fr);
@@ -832,6 +885,9 @@ button {
   }
 }
 @media (max-width: 410px) {
+  #map .mapbar button {
+    padding-inline: 6px;
+  }
   .brand img, #actions .pair .ico {
     display: none;
   }

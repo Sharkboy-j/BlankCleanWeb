@@ -54,8 +54,9 @@
     let previousPair
     let multiple = false
     let ignoreClick = false
-    surface.addEventListener('click', (event) => {
-      if (ignoreClick && event.detail > 0) {
+    // Перехватываем на родителе до обработчика выбора точки на самой карте.
+    surface.parentElement.addEventListener('click', (event) => {
+      if (ignoreClick && event.detail > 0 && surface.contains(event.target)) {
         event.stopImmediatePropagation()
         event.preventDefault()
       }
