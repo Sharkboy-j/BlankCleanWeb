@@ -110,7 +110,7 @@ docker compose logs --tail 30 server
 
 ## Разработка
 
-Для сборки используйте [BlankClean 1.6.2](https://github.com/tbhworld/BlankClean/tree/097d2e4ad6652adf5c9283efcd7175d96ed7400b) в `../desktop` или укажите каталог исходников в `BC_DESKTOP`. Compose и Cargo принимают путь из окружения или строки `BC_DESKTOP=путь` в `.env`. Относительный путь отсчитывается от каталога WEB. Второй файл Compose добавляет контекст сборки и локальный тег `blankclean-web:local`.
+Для сборки используйте [Sharkboy-j/BlankClean 1.6.2 · 109ef66](https://github.com/Sharkboy-j/BlankClean/tree/109ef6667d3fdbf2ce9d608d024f9c732ebbd9fe) в `../desktop` или укажите каталог исходников в `BC_DESKTOP`. Compose и Cargo принимают путь из окружения или строки `BC_DESKTOP=путь` в `.env`. Относительный путь отсчитывается от каталога WEB. Второй файл Compose добавляет контекст сборки и локальный тег `blankclean-web:local`.
 
 ```sh
 docker compose -f docker-compose.yml -f compose.build.yaml up -d --build

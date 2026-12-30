@@ -107,7 +107,8 @@ adapt("markings.js", [
           if (pending) renderSave()
         }"""),
     ("    saving = busy = panel.inert = true", """    saving = busy = panel.inert = true
-    renderSave(t('Проверяю карту…', 'Checking map…'))"""),
+    renderSave(key === 'roomSettings' ? t('Сохраняю настройки…', 'Saving settings…')
+      : t('Проверяю карту…', 'Checking map…'))"""),
     ("      const result = await engineering.track(action(key)", """      renderSave(key === 'mergeRooms' ? t('Объединяю комнаты…', 'Merging rooms…')
         : key === 'splitRoom' ? t('Разделяю комнату…', 'Splitting room…')
         : t('Сохраняю изменения…', 'Saving changes…'))
@@ -119,17 +120,7 @@ adapt("markings.js", [
         renderSave()
         toast(note.textContent)
       }"""),
-    ("  function reset() {\n    quickPending = null", """  function reset() {
-    if (quickPending) {
-      quickPending = null
-      blankWeb.commandProgress()
-    }"""),
-    ("    }\n    if (pending === false) return\n    if (retriesLeft > 0)", """      blankWeb.commandProgress()
-    }
-    if (pending === false) return
-    if (retriesLeft > 0)"""),
     ("    get active() { return active() },", """    get saving() { return saving },
-    get quickSaving() { return quickPending != null },
     get active() { return active() },"""),
 ])
 adapt("deerma/layers.js", [

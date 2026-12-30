@@ -14,7 +14,6 @@
     if (busy && markings.saving === false && window.pilot?.stepping !== true)
       label = text('Выполняю команду…', 'Running command…')
     else if (awaiting) label = text('Проверяю состояние робота…', 'Checking robot status…')
-    else if (markings.quickSaving) label = text('Жду новую карту…', 'Waiting for updated map…')
     if (label === '') {
       progress.remove()
       return

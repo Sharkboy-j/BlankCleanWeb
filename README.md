@@ -110,7 +110,7 @@ Sign in again after a restart. To change the bind address or renew the certifica
 
 ## Development
 
-For a source build, place [BlankClean 1.6.2](https://github.com/tbhworld/BlankClean/tree/097d2e4ad6652adf5c9283efcd7175d96ed7400b) in `../desktop` or set `BC_DESKTOP` to its source directory. Compose and Cargo read the environment variable or a `BC_DESKTOP=path` line in `.env`. Paths are relative to the web project directory. The second Compose file adds the build context and uses the local image tag `blankclean-web:local`.
+For a source build, place [Sharkboy-j/BlankClean 1.6.2 · 109ef66](https://github.com/Sharkboy-j/BlankClean/tree/109ef6667d3fdbf2ce9d608d024f9c732ebbd9fe) in `../desktop` or set `BC_DESKTOP` to its source directory. Compose and Cargo read the environment variable or a `BC_DESKTOP=path` line in `.env`. Paths are relative to the web project directory. The second Compose file adds the build context and uses the local image tag `blankclean-web:local`.
 
 ```sh
 docker compose -f docker-compose.yml -f compose.build.yaml up -d --build
