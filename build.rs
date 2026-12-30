@@ -61,6 +61,42 @@ fn main() {
                 let missing = matches!(e, keyring::Error::NoEntry);"#,
         "let missing = e.kind() == std::io::ErrorKind::NotFound;",
     );
+    // Явный адрес проверяем отдельно, без поиска другого IP или перехода на облако.
+    replace_once(
+        &mut controller,
+        "let mut profile = match method.as_str() {",
+        r#"let requested_ip = match (method.as_str(), ip.trim()) {
+        ("saved", "") => None,
+        ("saved", address) => Some(address.to_owned()),
+        _ => None,
+    };
+    let mut profile = match method.as_str() {"#,
+    );
+    replace_once(
+        &mut controller,
+        r#"let (mut robot, mut data) = if method == "saved" || profile.did.is_some() {"#,
+        r#"let (mut robot, mut data) = if let Some(address) = requested_ip {
+        api::connect_at(state, &mut profile, &address, selected)?
+    } else if method == "saved" || profile.did.is_some() {"#,
+    );
+    replace_once(
+        &mut controller,
+        r#"if changed && !store(&profile, &name) {
+            data["saveFailed"] = json!(true)
+        } else {
+            robot.saved_account = Some(name)
+        }"#,
+        r#"let stored = match (changed, method.as_str(), missing_id, recover) {
+            (false, ..) => true,
+            (true, "saved", false, false) => remember_address(&name, &robot),
+            _ => store(&profile, &name),
+        };
+        if stored {
+            robot.saved_account = Some(name)
+        } else {
+            data["saveFailed"] = json!(true)
+        }"#,
+    );
     fs::write(out.join("controller.rs"), controller).unwrap();
     fs::write(out.join("vendor.rs"), commands(&read("vendor.rs"))).unwrap();
     let mut xiaomi = commands(&read("xiaomi.rs"));

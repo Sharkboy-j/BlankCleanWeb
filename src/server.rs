@@ -34,7 +34,7 @@ struct Page {
     owner: String,
     host: Host,
     last: Instant,
-    away: Option<(String, Option<Instant>)>,
+    away: Option<(String, String, Option<Instant>)>,
     maps: Arc<AsyncMutex<MapRefresh>>,
     hidden: Option<Arc<()>>,
     last_poll: Instant,
@@ -235,7 +235,7 @@ async fn away(Shared(server): Shared<Server>, headers: HeaderMap) -> StatusCode 
     };
     let mut clients = server.clients.lock().unwrap();
     for page in clients.pages.values_mut() {
-        if let Some((key, signal)) = &mut page.away
+        if let Some((key, _, signal)) = &mut page.away
             && bool::from(key.as_bytes().ct_eq(token.as_bytes()))
             && page.last.elapsed().as_secs() < 90
         {
@@ -400,9 +400,9 @@ async fn invoke(
                 return Json(Value::Null).into_response();
             }
             "away_key" => {
-                if args["enabled"] == true {
+                if args["enabled"] == true && let Some(unit) = args["unit"].as_str() {
                     let key = random_id();
-                    page.away = Some((key.clone(), None));
+                    page.away = Some((key.clone(), unit.to_owned(), None));
                     return Json(json!(key)).into_response();
                 }
                 page.away = None;
@@ -412,7 +412,7 @@ async fn invoke(
                 let signal = page
                     .away
                     .as_mut()
-                    .and_then(|(_, s)| s.take())
+                    .and_then(|(_, _, s)| s.take())
                     .is_some_and(|at| at.elapsed().as_secs() < 30);
                 // Cloud control has no local Robot instance, so the tab holds the control lease.
                 let remote = server.remote.try_lock().ok().and_then(|lease| {
@@ -431,7 +431,14 @@ async fn invoke(
                     .into_response();
             }
             "pair" => {
-                page.away = None;
+                // Ключ AWAY остаётся действительным только для того же сохранённого робота.
+                if let Some((_, unit, signal)) = &mut page.away
+                    && args["method"] == "saved" && args["slot"].as_str() == Some(unit.as_str())
+                {
+                    *signal = None;
+                } else {
+                    page.away = None;
+                }
                 page.host.clone()
             }
             _ => page.host.clone(),

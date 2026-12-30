@@ -1,5 +1,58 @@
 ;(() => {
   const language = (ru, en) => (bcLanguage === 'ru' ? ru : en)
+  blankWeb.reconnect = (bot) => {
+    if (authBusy) return
+    const reconnect = document.createElement('dialog')
+    reconnect.id = 'webReconnect'
+    reconnect.setAttribute('aria-labelledby', 'webReconnectTitle')
+    reconnect.innerHTML = `
+      <form>
+        <div class="modalTitle">
+          <h2 id="webReconnectTitle">${language('Переподключение', 'Reconnect')}</h2>
+          <button type="button" class="dismiss" aria-label="${language('Закрыть', 'Close')}">${icon('x')}</button>
+        </div>
+        <p><strong></strong></p>
+        <p class="note">${language(
+          'Оставьте поле пустым для автоматического подключения. Если адрес изменился, укажите новый IP из настроек роутера. Профиль и настройки сохранятся.',
+          'Leave the field blank to reconnect automatically. If the address changed, enter the new IP shown by your router. Your profile and settings will be kept.',
+        )}</p>
+        <label>${language('IP-адрес робота', 'Robot IP address')}
+          <input autocomplete="off" inputmode="decimal" maxlength="15" placeholder="${language('Автоматически', 'Automatic')}">
+        </label>
+        <output role="status"></output>
+        <button type="submit" class="primary">${language('Подключить', 'Connect')}</button>
+      </form>`
+    reconnect.querySelector('strong').textContent =
+      (bot.alias || models[bot.model].name) + ' · ' + bot.unit.slice(-4).toUpperCase()
+    const form = reconnect.querySelector('form')
+    const address = form.querySelector('input')
+    const notice = form.querySelector('output')
+    const submit = form.querySelector('[type=submit]')
+    const dismiss = form.querySelector('.dismiss')
+    dismiss.onclick = () => reconnect.close()
+    reconnect.oncancel = (event) => {
+      if (submit.disabled) event.preventDefault()
+    }
+    reconnect.onclose = () => reconnect.remove()
+    address.oninput = () => { notice.textContent = '' }
+    form.onsubmit = async (event) => {
+      event.preventDefault()
+      if (authBusy || submit.disabled) return
+      submit.disabled = dismiss.disabled = address.disabled = true
+      submit.textContent = language('Подключаю…', 'Connecting…')
+      notice.textContent = $('#fleetMsg').textContent = ''
+      try {
+        await pair('saved', 0, address.value.replaceAll(',', '.'), false, bot.slot)
+        if ($('#fleetPanel').open === false) return reconnect.close()
+        notice.textContent = $('#fleetMsg').textContent
+      } finally {
+        submit.disabled = dismiss.disabled = address.disabled = false
+        submit.textContent = language('Повторить', 'Retry')
+      }
+    }
+    document.body.append(reconnect)
+    reconnect.showModal()
+  }
   const details = $('#macPanel details')
   const title = document.createElement('summary')
   title.textContent = language('Как передать сигнал с телефона', 'Send a signal from your phone')

@@ -82,7 +82,8 @@
     }
     return res.status
   }
-  window.blankWeb = { invoke, savedRobots, logout, changePassword, minPasswordLength }
+  const compact = matchMedia('(max-width: 880px)')
+  window.blankWeb = { invoke, savedRobots, logout, changePassword, minPasswordLength, compact }
   window.addEventListener('pagehide', (event) => {
     if (event.persisted) return
     leaving = true

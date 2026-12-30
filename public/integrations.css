@@ -37,10 +37,47 @@ body.blankWidget {
   color: white;
   background: var(--blue);
 }
-#webPassword .note { color: var(--off) }
-#webPassword output {
+:is(#webPassword, #webReconnect) .note { color: var(--off) }
+:is(#webPassword, #webReconnect) output {
   display: block;
   color: var(--red);
   font-size: 13px;
 }
-#webPassword output:empty { display: none }
+:is(#webPassword, #webReconnect) output:empty { display: none }
+#commandProgress {
+  position: fixed;
+  top: calc(var(--bar) + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 11px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: var(--smallShadow);
+  font-size: 14px;
+  font-weight: 600;
+}
+#markingSave[aria-busy="true"] {
+  opacity: 1;
+  cursor: progress;
+}
+#commandProgress::before,
+#markingSave[aria-busy="true"]::before,
+#loadMap:disabled::before {
+  content: '';
+  flex: none;
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}

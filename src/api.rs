@@ -5,6 +5,33 @@ fn arg<T: DeserializeOwned>(args: &Value, name: &str) -> Result<T> {
     serde_json::from_value(args[name].clone()).map_err(|_| format!("Некорректный параметр {name}"))
 }
 
+pub(super) fn connect_at(
+    state: &State,
+    saved: &mut Saved,
+    address: &str,
+    slot: Option<&str>,
+) -> Result<(Robot, Value)> {
+    let did = saved.did.ok_or(EXPIRED)?;
+    if slot != Some(hex::encode(did).as_str()) {
+        return Err(EXPIRED.into());
+    }
+    if saved.mode == xiaomi::Mode::Cloud {
+        return Err("reconnect.cloud".into());
+    }
+    let (mut robot, mut status) = Robot::connect(address, &saved.key, Some(did))?;
+    if robot.did != did || saved.model.as_ref() != Some(&robot.model) {
+        return Err("По этому адресу другая модель робота.".into());
+    }
+    robot.route.mode = if lock(&state.gate)?.blocked {
+        xiaomi::Mode::Local
+    } else {
+        saved.mode
+    };
+    saved.ip = robot.ip.to_string();
+    status["cloud"] = json!(false);
+    Ok((robot, status))
+}
+
 pub async fn dispatch(host: Host, name: &str, args: Value) -> Result<Value> {
     let unit = || arg::<String>(&args, "unit");
     let op = || arg::<String>(&args, "op");

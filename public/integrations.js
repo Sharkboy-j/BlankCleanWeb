@@ -5,6 +5,26 @@
   const text = (ru, en) => (bcLanguage === 'ru' ? ru : en)
   const message = (ru, en) => (document.getElementById('macMsg').textContent = text(ru, en))
 
+  const progress = document.createElement('div')
+  progress.id = 'commandProgress'
+  progress.setAttribute('role', 'status')
+  const advanced = document.getElementById('advancedPanel')
+  web.commandProgress = () => {
+    let label = ''
+    if (busy && markings.saving === false && window.pilot?.stepping !== true)
+      label = text('Выполняю команду…', 'Running command…')
+    else if (awaiting) label = text('Проверяю состояние робота…', 'Checking robot status…')
+    else if (markings.quickSaving) label = text('Жду новую карту…', 'Waiting for updated map…')
+    if (label === '') {
+      progress.remove()
+      return
+    }
+    const host = advanced.open ? advanced : document.body
+    if (progress.parentNode !== host) host.append(progress)
+    if (progress.textContent !== label) progress.textContent = label
+  }
+  advanced.addEventListener('close', web.commandProgress)
+
   web.translate = (label) => {
     if (label.includes('Shortcuts/BlankClean.txt'))
       return text(

@@ -63,6 +63,8 @@ This is a single-household service. Anyone with the password can control all sav
 | Dreamehome, MOVAhome, TROUVER | Sign in with the service that owns the device. |
 | Roborock, ECOVACS HOME, Eufy Clean, Smart Life / Tuya | Available controls depend on the linked model, region and account service. |
 
+If a saved miIO robot stops responding, open **My robots → Reconnect**. Leave the field blank to reconnect automatically. If your router assigned a new IP address, enter it and select **Connect**. The server updates the address only after verifying the robot and reading its status. You can reuse a valid token without entering it again. The name, automatic sign-in preference, map settings and history stay in this browser.
+
 **Xiaomi Home.** Auto checks the home network first and can switch to the cloud if a status read fails. The server does not retry unconfirmed commands. Older connections default to Wi-Fi. Change the mode in **Connection → Control**. X90 commands still use the local network. Local network only disables cloud access for all tabs.
 
 **Maps and devices.** On compatible Dreamehome, MOVAhome and TROUVER 2D maps, tap a room to select it and tap again to deselect. Picking a map point does not move the robot. Favorite points and furniture layouts stay in your browser. Rotate the 3D model and select components in **Device**. Check available controls in **Capabilities**.
