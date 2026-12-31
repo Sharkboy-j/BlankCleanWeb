@@ -1,0 +1,48 @@
+name: BlankClean Web
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blankclean-web-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, linux, ARM64, atom]
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: web
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: Sharkboy-j/BlankClean
+          ref: 109ef6667d3fdbf2ce9d608d024f9c732ebbd9fe
+          path: desktop
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            ui
+            bridge
+            licenses
+      - name: Build ARM64 Docker image
+        run: |
+          buildctl build --frontend dockerfile.v0 \
+            --local context=web --local dockerfile=web \
+            --local blankclean=desktop --opt context:blankclean=local:blankclean \
+            --opt platform=linux/arm64 \
+            --output "type=docker,name=blankclean-web:${GITHUB_SHA},dest=$RUNNER_TEMP/blankclean-web-arm64.tar"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: blankclean-web-arm64
+          path: ${{ runner.temp }}/blankclean-web-arm64.tar
+          if-no-files-found: error
+          retention-days: 7
